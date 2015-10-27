@@ -27,6 +27,6 @@ Other possible use cases(one can do this, but the purpose is questionable):
 * { ..., "direction": [ "round-robin-calls", ], ... }
 
 
-In the above scenarios the free ports checked for the next logical interface to be selected are:
+In the above scenarios the free ports checked for the next logical interface are:
 * for audio calls; 2 ports
 * for audio+video calls; 4 ports
