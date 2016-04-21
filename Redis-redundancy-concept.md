@@ -1,3 +1,55 @@
+# **Concept Overview**
+The below picture describes the redis redundancy proof of concept.
+
+# **Configuration Overview**
+Suppose starting from repo's `rtpengine/debian/ngcp-rtpengine-daemon.default` file.
+
+### Must configure:
+#### **rtpengine1**
+```
+INTERFACES="pub1/10.255.255.101 pub2/10.255.255.102 pub3/10.255.255.103"
+REDIS=10.255.1.101:6379
+REDIS_DB=1
+REDIS_WRITE=10.255.1.200:6379
+REDIS_WRITE_DB=1
+SUBSCRIBE_KEYSPACES="2 3"
+```
+
+#### **rtpengine2**
+```
+INTERFACES="pub2/10.255.255.102 pub3/10.255.255.103 pub1/10.255.255.101"
+REDIS=10.255.1.102:6379
+REDIS_DB=2
+REDIS_WRITE=10.255.1.200:6379
+REDIS_WRITE_DB=2
+SUBSCRIBE_KEYSPACES="3 1"
+```
+
+#### **rtpengine3**
+```
+INTERFACES="pub3/10.255.255.103 pub1/10.255.255.101 pub2/10.255.255.102"
+REDIS=10.255.1.103:6379
+REDIS_DB=3
+REDIS_WRITE=10.255.1.200:6379
+REDIS_WRITE_DB=3
+SUBSCRIBE_KEYSPACES="1 2"
+```
+
+### Optional configure:
+```
+FINAL_TIMEOUT=10800
+```
+
+The first `"pub/IP"` in the INTERFACES list is used to bind **OWN** calls (calls created via offer()/answer()). The next `"pub/IP"` in the INTERFACES list are used to bind **FOREIGN** calls (calls created via redis notifications), for redundancy.
+
+To make sure the configuration for the redundancy concept is in place, suppose one OWN call comes to each of the rtpengine1/2/3. Upon `rtpengine-ctl list numsessions` one should get the following output:
+```
+Current sessions own: 1
+Current sessions foreign: 2
+Current sessions total: 3
+```
+
+# **Implementation Overview**
 The main implementation idea of this rtpengine feature is based on redis keyspace notifications: [1]
 
 Added implementation parts:
