@@ -98,7 +98,7 @@ The rtpengine machine can act, at the same time, both as:
  - create calls via SADD notifications, counted as **FOREIGN** calls, which cause a `redis_call_create()` for the call with callid found in notifications.
  - destroy calls via DEL notifications, which cause a `call_destroy()` for the callid found in notifications.
 
-The calls can are either:
+The calls are either:
 - **OWN** calls: created via offer()/answer() and have `struct call c->foreign_call` set to 0
 - **FOREIGN** calls: created via SADD notifications and have `struct call c->foreign_call` set to 1
 
