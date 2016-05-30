@@ -1,9 +1,5 @@
 # **Concept Overview**
-The below picture describes the redis redundancy proof of concept.
-
-...
-
-In this redundancy concept rtpengine machines can act, at the same time, both as:
+The Redis keyspace notifications can be used as a mean to synchronize session information among different rtpengine instances. This is especially useful if one needs to realize a redundant media relay setup. In such a setup, rtpengine machines can be configured to act, at the same time, both as:
 - **active** machine:
  - create calls via offer()/answer(), counted as **OWN** calls.
  - destroy calls either via delete(), TIMEOUT, SILENT_TIMEOUT, FINAL_TIMEOUT or cli commands
@@ -11,7 +7,7 @@ In this redundancy concept rtpengine machines can act, at the same time, both as
  - create new calls via SADD notifications, counted as **FOREIGN** calls.
  - destroy calls via DEL notifications, FINAL_TIMEOUT or cli commands
 
-In this redundancy concept calls are either:
+rtpengine will always differentiate between:
 - **OWN** calls:
  - created via offer()/answer()
  - destroyed either via delete(), TIMEOUT, SILENT_TIMEOUT, FINAL_TIMEOUT or cli commands
