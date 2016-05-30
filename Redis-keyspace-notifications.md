@@ -1,4 +1,4 @@
-# **Concept Overview**
+# **Overview**
 The Redis keyspace notifications can be used as a mean to synchronize session information among different rtpengine instances. This is especially useful if one needs to realize a redundant media relay setup. In such a setup, rtpengine machines can be configured to act, at the same time, both as:
 - **active** machine:
  - create calls via offer()/answer(), counted as **OWN** calls.
@@ -15,7 +15,7 @@ rtpengine will always differentiate between:
  - created via SADD notifications
  - destroyed either via DEL notifications, FINAL_TIMEOUT or cli commands
 
-# **Configuration Overview**
+# **How to configure**
 Suppose starting from repo's `rtpengine/debian/ngcp-rtpengine-daemon.default` file.
 
 ### Must configure:
@@ -59,7 +59,7 @@ Current sessions foreign: 2
 Current sessions total: 3
 ```
 
-# **Implementation Overview**
+# **Implementation details**
 The main implementation idea of this rtpengine feature is based on redis keyspace notifications: [1]
 
 Added implementation parts:
