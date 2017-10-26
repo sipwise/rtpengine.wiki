@@ -16,36 +16,33 @@ rtpengine will always differentiate between:
  - destroyed either via DEL notifications, FINAL_TIMEOUT or cli commands
 
 # **How to configure**
-Suppose starting from repo's `rtpengine/debian/ngcp-rtpengine-daemon.default` file.
+Suppose starting from repo's `/etc/rtpengine/rtpengine.sample.conf` file.
 
 ### Must configure:
 ##### **rtpengine1**
 ```
-INTERFACES="pub1/10.255.255.101 pub2/10.255.255.102 pub3/10.255.255.103"
-REDIS=10.255.1.200:6379
-REDIS_DB=1
-SUBSCRIBE_KEYSPACES="2 3"
+interface=pub1/10.255.255.101;pub2/10.255.255.102;pub3/10.255.255.103
+redis=10.255.1.200:6379/1
+subscribe-keyspace=2;3
 ```
 
 ##### **rtpengine2**
 ```
-INTERFACES="pub2/10.255.255.102 pub3/10.255.255.103 pub1/10.255.255.101"
-REDIS=10.255.1.200:6379
-REDIS_DB=2
-SUBSCRIBE_KEYSPACES="3 1"
+interface=pub2/10.255.255.102;pub3/10.255.255.103;pub1/10.255.255.101
+redis=10.255.1.200:6379/2
+subscribe-keyspace=3;1
 ```
 
 ##### **rtpengine3**
 ```
-INTERFACES="pub3/10.255.255.103 pub1/10.255.255.101 pub2/10.255.255.102"
-REDIS=10.255.1.200:6379
-REDIS_DB=3
-SUBSCRIBE_KEYSPACES="1 2"
+interface=pub3/10.255.255.103;pub1/10.255.255.101;pub2/10.255.255.102
+redis=10.255.1.200:6379/3
+subscribe-keyspace=1;2
 ```
 
 ### Optional configure:
 ```
-FINAL_TIMEOUT=10800
+final-timeout=10800
 ```
 
 The `"pub"` prefixes are essential for this concept to work! (see README.md -i parameter, logical interfaces for more info).
