@@ -47,7 +47,7 @@ final-timeout=10800
 
 The `"pub"` prefixes are essential for this concept to work! (see README.md -i parameter, logical interfaces for more info).
 
-The first `"pub/IP"` in the INTERFACES list is used to bind **OWN** calls (calls created via offer()/answer()). The next `"pub/IP"` in the INTERFACES list are used to bind **FOREIGN** calls (calls created via redis notifications), for redundancy.
+The first `"pub/IP"` in the _interface_ list is used to bind **OWN** calls (calls created via offer()/answer()). The next `"pub/IP"` in the _interface_ list are used to bind **FOREIGN** calls (calls created via redis notifications), for redundancy.
 
 To make sure the configuration for the redundancy concept is in place, suppose one OWN call comes to each of the rtpengine1/2/3. Upon `rtpengine-ctl list numsessions`, one should get the following output on all rtpengine1/2/3:
 ```
@@ -73,8 +73,8 @@ Added implementation parts:
 - `rtpengine-ctl ksadd/ksrm/kslist`: CLI commands that subscribe/unsubscribe/list keyspaces. Upon ksrm, all the foreign calls are destroyed for that keyspace.
 - `rtpengine-ctl terminate all/own/foreign`: CLI commands that destroys all/own/foreign calls
 - `rtpengine-ctl list sessions all/own/foreign`: CLI commands that lists all/own/foreign calls
-- SUBSCRIBE_KEYSPACES: rtpengine configuration parameter that sets the redis keyspace list to subscribe to
-- FINAL_TIMEOUT: rtpengine configuration parameter that sets the number of seconds after ALL calls are destroyed no matter what.
+- _subscribe-keyspace_: rtpengine configuration parameter that sets the redis keyspace list to subscribe to
+- _final-timeout_: rtpengine configuration parameter that sets the number of seconds after ALL calls are destroyed no matter what.
 
 
 The rtpengine machine can act, at the same time, both as:
