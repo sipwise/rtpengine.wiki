@@ -40,9 +40,9 @@ cp xt_RTPENGINE.ko /lib/modules/3.10.0-957.5.1.el7.x86_64/extra/xt_RTPENGINE.ko
 depmod -a
 
 load module at boot time
-vi /etc/modules-load.d/rtpengine.conf
-# load xt_RTPENGINE module
- xt_RTPENGINE
+vi /etc/modules-load.d/rtpengine.conf (add the following lines)
+_# load xt_RTPENGINE module_
+_xt_RTPENGINE_
 
 load the module and check
 modprobe xt_RTPENGINE
