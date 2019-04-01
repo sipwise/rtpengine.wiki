@@ -4,6 +4,9 @@
 * yum install glib glib-devel gcc zlib zlib-devel openssl openssl-devel pcre pcre-devel libcurl libcurl-devel xmlrpc-c xmlrpc-c-devel
 * yum install libevent-devel glib2-devel json-glib-devel gperf libpcap-devel git hiredis  hiredis-devel redis perl-IPC-Cmd
 
+**MariaDB ver 10+
+* yum install MariaDB-devel MariaDB-client MariaDB-shared
+
 **epel**
 * yum install epel-release
 
