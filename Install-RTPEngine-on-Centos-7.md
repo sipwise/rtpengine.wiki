@@ -57,8 +57,8 @@
 * ls -l   /proc/rtpengine/list
 
 **add forwarding table with an ID=$TableID. $TableID is a number between 0-63**
-* echo 'add 0' /proc/rtpengine/control
+* echo 'add 0' > /proc/rtpengine/control
 
 **Adding iptables rules to forward the incoming packets to xt_RTPENGINE module**
 * iptables -I INPUT -p udp -j RTPENGINE –id $TableID
-* i6ptables -I INPUT -p udp -j RTPENGINE –id $TableID
+* ip6tables -I INPUT -p udp -j RTPENGINE –id $TableID
