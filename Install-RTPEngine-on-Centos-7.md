@@ -7,6 +7,9 @@
 **MariaDB ver 10+**
 * yum install MariaDB-devel MariaDB-client MariaDB-shared
 
+**Spandsp**
+* yum install spandsp-devel spandsp
+
 **epel**
 * yum install epel-release
 
