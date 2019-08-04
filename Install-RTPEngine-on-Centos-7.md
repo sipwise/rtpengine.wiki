@@ -63,5 +63,5 @@
 * echo 'add 0' > /proc/rtpengine/control
 
 **Adding iptables rules to forward the incoming packets to xt_RTPENGINE module**
-* iptables -I INPUT -p udp -j RTPENGINE –id $TableID
-* ip6tables -I INPUT -p udp -j RTPENGINE –id $TableID
+* iptables -I INPUT -p udp -j RTPENGINE --id $TableID
+* ip6tables -I INPUT -p udp -j RTPENGINE --id $TableID
