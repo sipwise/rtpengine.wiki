@@ -65,3 +65,6 @@
 **Adding iptables rules to forward the incoming packets to xt_RTPENGINE module**
 * iptables -I INPUT -p udp -j RTPENGINE --id $TableID
 * ip6tables -I INPUT -p udp -j RTPENGINE --id $TableID
+
+
+Updated and more complete guide: https://blog.kolmisoft.com/rtpengine-install-on-centos-7/
