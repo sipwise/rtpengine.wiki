@@ -63,8 +63,8 @@ the SDP would not contain the address from `...->socket.local`, but rather from 
 Sockets aren't indiscriminately bound to INADDR_ANY (or rather in6addr_any),\
 but instead are always bound to their respective local interface address and with the correct address family.
 
-Side effects of this are that in multi-homed environments, multiple sockets must be opened (one per interface address and family),\
-which must be taken into account when considering RLIMIT_NOFILE values.\
+Side effects of this are that in multi-homed environments, multiple sockets must be opened\
+(one per interface address and family), which must be taken into account when considering RLIMIT_NOFILE values.\
 As a benefit, this change allows rtpengine to utilize the full UDP port space per interface address, instead of just one port space per machine.
 
 ### Marking the packet stream
@@ -92,8 +92,9 @@ For more information about the RTP packets processing see <a href="#rtp_packets_
 
 ## <a name="call_monologue_and_handling_subscriptions"></a>Call monologue and handling of call subscriptions
 
-Each `call_monologue` (call participant) contains a list of subscribers and subscriptions, which are other `call_monologue`'s.\
-These lists are mutual. A regular A/B call has two `call_monologue` objects with each subscribed to the other.\
+Each `call_monologue` (call participant) contains a list of subscribers and subscriptions,\
+which are other `call_monologue`'s. These lists are mutual.\
+A regular A/B call has two `call_monologue` objects with each subscribed to the other.\
 So that, one `call_monologue` = half of a dialog.
 
 Subscribers of certain monologue — are other monologues, which will receive the media sent by the source monologue.
@@ -117,19 +118,20 @@ During signalling events (e.g. offer/answer handshake), the list of subscription
 _NOTE: ‘sink’ - is literally a sink, as in drain. Basically an output or destination for a media/packet stream._
 
 During the execution, the function `__update_init_subscribers()` goes through the list of subscribers,\
-through each media section and each packet stream, and sets up the list of sinks for each packet stream, via `__init_streams()`.\
+through each media section and each packet stream, and sets up the list of sinks for each packet stream, via `__init_streams()`.
+
 This populates the list of `rtp_sinks` and `rtcp_sinks` for each packet stream.
 
 Flags and attributes from the `call_subscription` objects are copied into the according sink_handler object(s).\
-During actual packet handling and forwarding, only the `sink_handler` objects (and the packet_stream objects they related to) are used,\
-not the `call_subscription` objects.
+During actual packet handling and forwarding, only the `sink_handler` objects (and the packet_stream objects they related to) are used, not the `call_subscription` objects.
 
 Processing of signaling event (offer/answer) to the RTPEngine,\
 in terms of using functionality looks as following (for one `call_monologue`):
 
 * signaling event begins (offer / answer)
 * `monologue_offer_answer()` -> `__get_endpoint_map()` -> `stream_fd_new()`
-* in `stream_fd_new()` we initialize a new poller item (`poller_item`), and then using the `stream_fd_readable()`, the `pi.readable` member is set:\
+* in `stream_fd_new()` we initialize a new poller item (`poller_item`),\
+and then using the `stream_fd_readable()`, the `pi.readable` member is set:
 ```
 pi.readable = stream_fd_readable;
 ```
@@ -164,7 +166,8 @@ The main parent structure of all call-related objects (packet streams, media sec
 Picture:\
 _Picture 3 here_
 
-The `call` structure contains a master read-write lock: `rwlock_t master_lock`, that protects the entire call and all contained objects.\
+The `call` structure contains a master read-write lock: `rwlock_t master_lock`, that protects the entire call and all contained objects.
+
 With the exception of a few read-only fields, all fields of `call` and any nested sub-object **must** only be accessed with the `master_lock` held as a read lock, and **must** only be modified with the `master_lock` held as a write lock.
 
 The rule of thumb therefore is: during signalling events acquire a write-lock, and during packet handling acquire a read-lock.
@@ -173,8 +176,7 @@ The rule of thumb therefore is: during signalling events acquire a write-lock, a
 
 The logical object hierarchy is `call` → `call_monologue` → `call_media` → `packet_stream` → `stream_fd`.\
 Each parent object can contain multiple of the child objects (e.g. multiple `call_media` per `call_monologue`) and\
-each child object contains a back pointer to its parent object. Some objects contain additional back pointers for convenience,\
-e.g. from `call_media` directly to `call`. These are not reference counted as the child objects are entirely owned by the `call`,\
+each child object contains a back pointer to its parent object. Some objects contain additional back pointers for convenience, e.g. from `call_media` directly to `call`. These are not reference counted as the child objects are entirely owned by the `call`,\
 with the exception of `stream_fd` objects.
 
 The parent `call` object contains one list (as `GQueue`) for each kind of child object.\
@@ -185,45 +187,40 @@ Additionally most child objects are given a unique numeric ID (`unsigned int uni
 
 Call objects are reference-counted through the `struct obj` contained in the `call`.
 
-The struct `obj` member must always be the first member in a struct. Each `obj` is created with a cleanup handler (see `obj_alloc()`)\
-and this handler is executed whenever the reference count drops to zero. References are acquired and released through `obj_get()` and\
-`obj_put()` (plus some other wrapper functions).
+The struct `obj` member must always be the first member in a struct. Each `obj` is created with a cleanup handler (see `obj_alloc()`) and this handler is executed whenever the reference count drops to zero. References are acquired and released through `obj_get()` and `obj_put()` (plus some other wrapper functions).
 
-The code bases uses the “entry point” approach for references, meaning that each entry point into the code (coming from an external trigger,\
-such as a received command or packet) must hold a reference to some reference-counted object.
+The code bases uses the “entry point” approach for references, meaning that each entry point into the code (coming from an external trigger, such as a received command or packet) must hold a reference to some reference-counted object.
 
 ### <a name="signaling_events_processing_more"></a>Signaling events
 
 The main entry point into call objects for signalling events is the call-ID:\
 therefore the main entry point is the global hash table `rtpe_callhash` (protected by `rtpe_callhash_lock`),\
-which uses call-IDs as keys and `call` objects as values,\
-while holding a reference to each contained call. The function `call_get()` and its sibling functions perform the lookup of `call` via its call-ID and return a new reference to the `call` object (i.e. with the reference count increased by one).
+which uses call-IDs as keys and `call` objects as values, while holding a reference to each contained call. The function `call_get()` and its sibling functions perform the lookup of `call` via its call-ID and return a new reference to the `call` object (i.e. with the reference count increased by one).
 
 Therefore the code must use `obj_put()` on the `call` after `call_get()` and after it's done operating on the object.
 
 ### <a name="rtp_packets_processing_more"></a>RTP packets processing
 
-Another entry point into the code is RTP packets received on a media port. Media ports are contained in a struct `stream_fd` and\
-because this is also an entry-point object, it is also reference counted (contains a struct `obj`).
+Another entry point into the code is RTP packets received on a media port. Media ports are contained in a struct `stream_fd` and because this is also an entry-point object, it is also reference counted (contains a struct `obj`).
 
 _NOTE: The object responsible for maintaining and holding the entry-point references is the poller._
 
 Each `stream_fd` object also holds a reference to the `call` it belongs to\
 (which in turn holds references to all `stream_fd` objects it contains, which makes these circular references).\
-Therefore `stream_fd` objects are only released, when they’re removed from the `poller` and also removed from the call\
-(and conversely, the `call` is only released when it has been dissociated from all `stream_fd` objects, which happens during call teardown).
+Therefore `stream_fd` objects are only released, when they’re removed from the `poller` and also removed from the call (and conversely, the `call` is only released when it has been dissociated from all `stream_fd` objects, which happens during call teardown).
 
 ### Non-reference-counted objects
 
-Other structs and objects nested underneath a `call` (e.g. `call_media`) are not reference counted as they're not entry points\
-into the code, and accordingly also don’t hold references to the `call` even though they contain pointers to it.\
+Other structs and objects nested underneath a `call` (e.g. `call_media`) are not reference counted as they're not entry points into the code, and accordingly also don’t hold references to the `call` even though they contain pointers to it.\
 These are completely owned by the `call` and are therefore released when the `call` is destroyed.
 
 ### Packet_stream mutex
 
 Each `packet_stream` contains two additional mutexes (`in_lock` and `out_lock`).\
-These are only valid if the corresponding call’s `master_lock` is held at least as a read-lock.\
-The `in_lock` protects fields relevant to packet reception on that stream, while the `out_lock` protects fields relevant to packet egress.\
+These are only valid if the corresponding call’s `master_lock` is held at least as a read-lock.
+
+The `in_lock` protects fields relevant to packet reception on that stream,\
+while the `out_lock` protects fields relevant to packet egress.
 This allows packet handling on multiple ports and streams belonging to the same call to happen at the same time.
 
 ---
@@ -265,7 +262,7 @@ _NOTE: Nameless branches are branches (call_monologue objects) that were created
 _Once an answer is seen, the tag becomes known._
 
 _NOTE: From-tag and To-tag strictly correspond to the directionality of message, not to the actual SIP headers._\
-_In other words, the From-tag corresponds to the monologue sending this particular message,_\
+_In other words, the From-tag corresponds to the monologue sending this particular message,_
 _even if the tag is actually taken from the To header’s tag of the SIP message, as it would be in a 200 OK for example._
 
 ---
