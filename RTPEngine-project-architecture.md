@@ -228,7 +228,7 @@ This allows packet handling on multiple ports and streams belonging to the same 
 
 ---
 
-### <a name="kernel_forwarding"></a>Kernel forwarding
+## <a name="kernel_forwarding"></a>Kernel forwarding
 
 The kernel forwarding of RTP/RTCP packets is handled in the `xt_RTPENGINE.c` / `xt_RTPENGINE.h`.
 
@@ -239,7 +239,7 @@ _To be continued.._
 
 ---
 
-### <a name="call_monologue_and_tag"></a>Call monologue and Tag concept
+## <a name="call_monologue_and_tag"></a>Call monologue and Tag concept
 
 The concept of tags is taken directly from the SIP protocol.\
 Each `call_monologue` has a tag member, which can be empty or filled.
