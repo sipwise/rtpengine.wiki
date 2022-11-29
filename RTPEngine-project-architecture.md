@@ -51,13 +51,14 @@ As for setting up the kernel's forwarding chain: It's basically the same process
 `sfd->stream->endpoint`: adjusted/learned IP/port from where the packet was sent\
 `sfd->stream->advertised_endpoint`: the unadjusted IP/port from where the packet was sent. These are the values present in the SDP
 
-**Outgoing packets (egress handling)**:
+**Outgoing packets (egress handling)**:\
 `sfd->stream->rtp_sink->endpoint`: the destination IP/port\
 `sfd->stream->selected_sfd->socket.local`: the local source IP/port for the outgoing packet
 
 **Handling behind the NAT**:\
 If the RTPengine runs behind the NAT and local addresses are configured with different advertised endpoints,\
-the SDP would not contain the address from `...->socket.local`, but rather from `sfd->local_intf->spec->address.advertised` (of type `sockaddr_t`). The port will be the same.
+the SDP would not contain the address from `...->socket.local`, but rather from `sfd->local_intf->spec->address.advertised` (of type `sockaddr_t`).\
+The port will be the same.
 
 **Binding to sockets**:\
 Sockets aren't indiscriminately bound to INADDR_ANY (or rather in6addr_any),\
