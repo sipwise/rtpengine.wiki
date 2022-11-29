@@ -104,8 +104,9 @@ The list of subscriptions is a list of `call_subscription` objects which contain
 
 _NOTE: Flags and attributes can be used, for example, to mark a subscription as an egress subscription._
 
-Picture:\
-_Picture 1 here_
+_Picture 1:_\
+![Picture 1:](https://github.com/sipwise/rtpengine/blob/master/assets/pic1_rtp_engine_architecture.png)\
+_On the diagram above you can clearly see how monologues and hence subscriptions are correlated._
 
 A handling of call subscriptions is implemented in the `call.c` file.\
 In this regard, one of the most important functions here is `__add_subscription()`.
@@ -145,8 +146,8 @@ poller_add_item(p, &pi);
 * later, the `stream_fd_readable()` in its turn, will trigger the `stream_packet()` for RTP/RTCP packets processing
 * `monologue_offer_answer()` now continues processing and calls `update_init_subscribers()` to go through the list of subscribers (through related to them media and each packet stream) and using `__init_streams()` sets up sinks for each stream.
 
-Picture:\
-_Picture 2 here_
+_Picture 2:_\
+![Picture 2:](https://github.com/sipwise/rtpengine/blob/master/assets/pic2_rtp_engine_architecture.png)
 
 Then, each `sink_handler` points to the correlated egress packet_stream and also to the `streamhandler`.\
 The `streamhandler` in its turn is responsible for handling an encryption, primarily based on the transport protocol used.
@@ -164,8 +165,8 @@ For more information regarding signaling events, see <a href="#signaling_events_
 
 The main parent structure of all call-related objects (packet streams, media sections, sockets and ports, codec handlers, etc) is the struct `call`. Almost all other structures and objects are nested underneath a call.
 
-Picture:\
-_Picture 3 here_
+_Picture 3:_\
+![Picture 3:](https://github.com/sipwise/rtpengine/blob/master/assets/pic3_media_socket.png)
 
 The `call` structure contains a master read-write lock: `rwlock_t master_lock`, that protects the entire call and all contained objects.
 
