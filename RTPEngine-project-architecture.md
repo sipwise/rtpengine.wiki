@@ -284,7 +284,8 @@ For example, for the `flags:[]` entry, it uses `call_ng_flags_list()`, which mea
 
 Let’s assume that the given flag is the SDES-no-NULL_HMAC_SHA1_32.\
 Consider the picture:\
-_Picture here_
+_Picture 4:_\
+![Picture 4:](https://github.com/sipwise/rtpengine/blob/master/assets/pic4_flags_parsing.png)
 
 _NOTE: Some of these callback functions have two uses. For example `ng_sdes_option()` is used as a callback for the `"SDES":[]` list (via the `call_ng_flags_list()`), and also for flags found in the `"flags":[]` list that starts with the `"SDES-"` prefix via `call_ng_flags_prefix()`._
 
