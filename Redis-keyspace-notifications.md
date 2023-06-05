@@ -45,6 +45,22 @@ subscribe-keyspace=1;2
 final-timeout=10800
 ```
 
+### Configuring Redis
+
+Keyspace notifications need to be explicitly enabled in Redis for this feature to work. See [https://redis.io/docs/manual/keyspace-notifications/](https://redis.io/docs/manual/keyspace-notifications/) for more information. To enable this feature from the cli for testing purposes, you can use the following command:
+
+```
+redis-cli CONFIG SET Notify-Keyspace-Events AKE
+```
+
+To ensure that this is working correctly, issue the following command from the Redis CLI:
+
+```
+redis-cli info keyspaces
+```
+
+You should see all of your keyspaces returned after you've made your first call.
+
 The `"pub"` prefixes are essential for this concept to work! (see README.md -i parameter, logical interfaces for more info).
 
 The first `"pub/IP"` in the _interface_ list is used to bind **OWN** calls (calls created via offer()/answer()). The next `"pub/IP"` in the _interface_ list are used to bind **FOREIGN** calls (calls created via redis notifications), for redundancy.
