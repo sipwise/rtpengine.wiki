@@ -5,7 +5,7 @@
 * yum install libevent-devel glib2-devel json-glib-devel gperf libpcap-devel git hiredis  hiredis-devel redis perl-IPC-Cmd
 
 **MariaDB ver 10+**
-* yum install MariaDB-devel MariaDB-client MariaDB-shared
+* yum install mariadb-devel mariadb-client mariadb-shared
 
 **Spandsp**
 * yum install spandsp-devel spandsp
